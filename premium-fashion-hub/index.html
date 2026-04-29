@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fashion | Premium Store</title>
+    <meta name="description" content="Discover premium, avant-garde fashion pieces curated for the modern trendsetter.">
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;700&display=swap" rel="stylesheet">
+    
+    <!-- Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <!-- Navbar -->
+    <nav class="navbar glass">
+        <div class="nav-brand">
+            <a href="#">
+                <img src="assets/logo.png" alt="Fashion Logo" class="navbar-logo">
+            </a>
+        </div>
+        <ul class="nav-links">
+            <li><a href="#collections">Collections</a></li>
+            <li><a href="#featured">Featured</a></li>
+            <li><a href="#about">About</a></li>
+        </ul>
+        <div class="nav-icons">
+            <button aria-label="Search" class="icon-btn" id="search-toggle"><i class="fas fa-search"></i></button>
+            <button aria-label="Account" class="icon-btn" id="login-toggle"><i class="far fa-user"></i></button>
+            <button aria-label="Cart" class="icon-btn cart-btn" id="cart-toggle">
+                <i class="fas fa-shopping-bag"></i>
+                <span class="cart-count">0</span>
+            </button>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <header class="hero">
+        <div class="hero-overlay"></div>
+        <div class="hero-content">
+            <h1 class="animate-up">Define Your <span class="text-gradient">Aesthetic</span></h1>
+            <p class="animate-up delay-1">Explore our exclusive AW26 collection featuring minimalist silhouettes and premium fabrics.</p>
+            <a href="#featured" class="btn btn-primary animate-up delay-2">Shop Collection <i class="fas fa-arrow-right"></i></a>
+        </div>
+        <div class="scroll-indicator">
+            <p>Scroll to explore</p>
+            <div class="mouse"><div class="wheel"></div></div>
+        </div>
+    </header>
+
+    <!-- Featured Products -->
+    <section id="featured" class="section">
+        <div class="container">
+            <div class="section-header">
+                <h2>Trending Now</h2>
+                <p>Curated pieces that define modern elegance.</p>
+            </div>
+            
+            <div class="product-grid" id="product-grid">
+                <!-- Products will be injected via JS -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Collections Section -->
+    <section id="collections" class="section bg-secondary">
+        <div class="container">
+            <div class="section-header">
+                <h2>Our Collections</h2>
+                <p>Discover pieces across all categories.</p>
+            </div>
+            
+            <div class="filter-container">
+                <div class="filter-group">
+                    <button class="filter-btn active" data-filter="all">All</button>
+                    <button class="filter-btn" data-filter="men">Men</button>
+                    <button class="filter-btn" data-filter="women">Women</button>
+                    <button class="filter-btn" data-filter="kids">Kids</button>
+                </div>
+                <div class="filter-group sub-filters">
+                    <button class="filter-btn sub" data-category="all">All Categories</button>
+                    <button class="filter-btn sub" data-category="shirts">Shirts</button>
+                    <button class="filter-btn sub" data-category="t-shirts">T-Shirts</button>
+                    <button class="filter-btn sub" data-category="jeans">Jeans</button>
+                    <button class="filter-btn sub" data-category="trousers">Trousers</button>
+                    <button class="filter-btn sub" data-category="joggers">Joggers</button>
+                    <button class="filter-btn sub" data-category="shorts">Shorts</button>
+                </div>
+            </div>
+            
+            <div class="product-grid" id="collection-grid">
+                <!-- Filtered Products will be injected via JS -->
+            </div>
+        </div>
+    </section>
+    <!-- Banner Section -->
+    <section class="banner parallax">
+        <div class="banner-content glass">
+            <h2>The Minimalist Edit</h2>
+            <p>Elevate your everyday wardrobe with our carefully crafted essentials.</p>
+            <a href="#" class="btn btn-outline">Discover More</a>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container footer-grid">
+            <div class="footer-col">
+                <h3>Fashion.</h3>
+                <p>Redefining modern luxury through sustainable practices and timeless design.</p>
+            </div>
+            <div class="footer-col">
+                <h4>Shop</h4>
+                <ul>
+                    <li><a href="#">All Products</a></li>
+                    <li><a href="#">New Arrivals</a></li>
+                    <li><a href="#">Accessories</a></li>
+                    <li><a href="#">Sale</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4>Support</h4>
+                <ul>
+                    <li><a href="#">FAQ</a></li>
+                    <li><a href="#">Shipping & Returns</a></li>
+                    <li><a href="#">Contact Us</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4>Newsletter</h4>
+                <p>Subscribe for updates and exclusive offers.</p>
+                <form class="newsletter-form">
+                    <input type="email" placeholder="Your email address" required>
+                    <button type="submit"><i class="fas fa-paper-plane"></i></button>
+                </form>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2026 Fashion. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <!-- Shopping Cart Slide-over -->
+    <div class="cart-overlay" id="cart-overlay"></div>
+    <div class="cart-sidebar" id="cart-sidebar">
+        <div class="cart-header">
+            <h3>Your Bag</h3>
+            <button class="close-btn" id="close-cart"><i class="fas fa-times"></i></button>
+        </div>
+        <div class="cart-items" id="cart-items">
+            <!-- Cart items will be injected via JS -->
+            <div class="empty-cart" id="empty-cart-msg">
+                <i class="fas fa-shopping-bag"></i>
+                <p>Your bag is currently empty.</p>
+                <button class="btn btn-primary" id="start-shopping-btn">Start Shopping</button>
+            </div>
+        </div>
+        <div class="cart-footer">
+            <div class="cart-total">
+                <span>Total</span>
+                <span id="cart-total-price">₹0.00</span>
+            </div>
+            <button class="btn btn-primary w-100" id="cart-checkout-btn">Checkout</button>
+        </div>
+    </div>
+
+    <!-- Checkout Modal -->
+    <div class="checkout-overlay" id="checkout-overlay"></div>
+    <div class="checkout-modal" id="checkout-modal">
+        <div class="checkout-header">
+            <h3>Checkout</h3>
+            <button class="close-btn" id="close-checkout"><i class="fas fa-times"></i></button>
+        </div>
+        <div class="checkout-content">
+            <div class="checkout-section">
+                <h4>Shipping Details</h4>
+                <form class="checkout-form" id="checkout-form">
+                    <div class="form-group">
+                        <label for="name">Full Name</label>
+                        <input type="text" id="name" required placeholder="John Doe">
+                    </div>
+                    <div class="form-group">
+                        <label for="email">Email Address</label>
+                        <input type="email" id="email" required placeholder="john@example.com">
+                    </div>
+                    <div class="form-group">
+                        <label for="address">Shipping Address</label>
+                        <textarea id="address" rows="3" required placeholder="123 Fashion Ave, NY"></textarea>
+                    </div>
+
+                    <h4 class="mt-4">Payment Method</h4>
+                    <div class="payment-methods">
+                        <label class="payment-option">
+                            <input type="radio" name="payment" value="card" checked>
+                            <span class="payment-box">
+                                <i class="fas fa-credit-card"></i> Credit Card
+                            </span>
+                        </label>
+                        <label class="payment-option">
+                            <input type="radio" name="payment" value="paypal">
+                            <span class="payment-box">
+                                <i class="fab fa-paypal"></i> PayPal
+                            </span>
+                        </label>
+                        <label class="payment-option">
+                            <input type="radio" name="payment" value="applepay">
+                            <span class="payment-box">
+                                <i class="fab fa-apple"></i> Apple Pay
+                            </span>
+                        </label>
+                    </div>
+
+                    <div class="card-details" id="card-details">
+                        <div class="form-group">
+                            <label for="card-num">Card Number</label>
+                            <input type="text" id="card-num" placeholder="XXXX XXXX XXXX XXXX">
+                        </div>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="expiry">Expiry Date</label>
+                                <input type="text" id="expiry" placeholder="MM/YY">
+                            </div>
+                            <div class="form-group">
+                                <label for="cvv">CVV</label>
+                                <input type="text" id="cvv" placeholder="123">
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="checkout-footer">
+                        <div class="cart-total">
+                            <span>Order Total:</span>
+                            <span id="checkout-total-price">₹0.00</span>
+                        </div>
+                        <button type="submit" class="btn btn-primary w-100">Place Order</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Login Modal -->
+    <div class="login-overlay" id="login-overlay"></div>
+    <div class="login-modal" id="login-modal">
+        <div class="checkout-header">
+            <h3>Login or Signup</h3>
+            <button class="close-btn" id="close-login"><i class="fas fa-times"></i></button>
+        </div>
+        <div class="checkout-content">
+            <form class="checkout-form" id="login-form">
+                
+                <!-- Step 1: Identifier -->
+                <div id="login-step-1">
+                    <p style="color: var(--text-secondary); margin-bottom: 1.5rem; font-size: 0.9rem;">Enter your mobile number or email address to continue.</p>
+                    <div class="form-group">
+                        <label for="login-identifier">Mobile Number or Email</label>
+                        <input type="text" id="login-identifier" required placeholder="e.g. +1 234 567 8900 or name@email.com">
+                    </div>
+                    <button type="button" class="btn btn-primary w-100" id="login-continue-btn">Continue</button>
+                </div>
+
+                <!-- Step 2: OTP (Hidden initially) -->
+                <div id="login-step-2" style="display: none;">
+                    <p style="color: var(--text-secondary); margin-bottom: 1.5rem; font-size: 0.9rem;">We've sent a one-time password to <strong id="sent-to-text" style="color: var(--text-primary);"></strong>.</p>
+                    <div class="form-group">
+                        <label for="otp-input">Enter OTP</label>
+                        <div style="display: flex; gap: 10px;">
+                            <input type="text" id="otp-input" required placeholder="123456" maxlength="6" style="letter-spacing: 5px; text-align: center; font-size: 1.2rem; font-weight: 500;">
+                        </div>
+                    </div>
+                    <button type="submit" class="btn btn-primary w-100" id="login-submit-btn">Verify & Login</button>
+                    <button type="button" class="btn btn-outline w-100 mt-4" id="login-back-btn" style="padding: 0.5rem 1rem; font-size: 0.8rem; margin-top: 1rem;">Back</button>
+                </div>
+                
+            </form>
+        </div>
+    </div>
+
+    <!-- Search Overlay -->
+    <div class="search-overlay" id="search-overlay">
+        <div class="search-container">
+            <div class="search-header">
+                <input type="text" id="search-input" placeholder="Search for products, brands..." autocomplete="off">
+                <button class="close-btn" id="close-search"><i class="fas fa-times"></i></button>
+            </div>
+            <div class="search-results-container">
+                <div class="product-grid" id="search-results">
+                    <!-- Search Results will be injected via JS -->
+                </div>
+                <div id="no-search-results" style="display: none; text-align: center; color: var(--text-secondary); margin-top: 2rem;">
+                    No products found matching your search.
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="js/script.js"></script>
+</body>
+</html>
